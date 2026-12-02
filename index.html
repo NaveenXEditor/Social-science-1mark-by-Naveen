@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOCIAL 10X | NAVEEN THE OG EDITOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#14162b;--mu:#667085;--ac:#6c4cf5;--ok:#12a150;--no:#e5484d;--bd:#e4e6f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa0c4;--bd:#2a2e50}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa0c4;--bd:#2a2e50}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,'Noto Sans Tamil','Latha',system-ui,sans-serif;line-height:1.5}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:10px 14px}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--ac),#ff7a45);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+select,button,input{font:inherit;color:var(--tx)}
+select,.ib{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:860px;margin:0 auto;padding:6px 14px 40px;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{border-radius:20px;padding:26px 20px;color:#fff;background:linear-gradient(135deg,#6c4cf5,#ff7a45);margin:6px 0 16px}
+.hero h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.sub{cursor:pointer;color:#fff;border:0;text-align:left;transition:transform .2s;margin:0}.sub:hover{transform:translateY(-3px)}
+.sub b{font-size:18px;display:block}.sub small{opacity:.9}
+.ta{display:block;font-family:'Noto Sans Tamil','Latha',sans-serif;color:var(--mu);font-size:.93em}
+.sub .ta{color:#fff}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:600;margin:4px 4px 4px 0;transition:.2s}.btn:hover{opacity:.88}.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;transition:.2s}
+.opt.ok{border-color:var(--ok);background:rgba(18,161,80,.14)}.opt.no{border-color:var(--no);background:rgba(229,72,77,.14)}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#ff7a45);transition:width .5s}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
+.big{font-size:44px;font-weight:800}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;color:var(--tx);padding:8px;font-family:monospace;font-size:12px}
+footer{text-align:center;color:var(--mu);padding:20px;font-size:14px}
+</style></head><body>
+<header><span class="logo">SOCIAL 10X</span>
+<select id="lg" aria-label="Language" onchange="st.lang=this.value;save();draw()"><option value="both">தமிழ் + EN</option><option value="en">English</option><option value="ta">தமிழ்</option></select>
+<button class="ib" onclick="tgl()" aria-label="Theme">◐</button></header>
+<nav id="nv"></nav><main id="app"></main>
+<footer>Created by NAVEEN THE OG EDITOR</footer>
+<script>
+const $=s=>document.querySelector(s);
+const S=[['History','வரலாறு','#6c4cf5,#9b7bff'],['Geography','புவியியல்','#0ea5a4,#34d399'],['Civics','குடிமையியல்','#f59e0b,#ff7a45'],['Economics','பொருளியல்','#e5484d,#f472b6']];
+// [subject, chapterEn, chapterTa, qEn, qTa, optsEn, optsTa, answerIndex, explanation]
+const R=[
+[0,'World War I','முதல் உலகப்போர்','Who was assassinated at Sarajevo in 1914, triggering World War I?','1914-ல் சரயேவோவில் படுகொலை செய்யப்பட்டு முதல் உலகப்போருக்கு வழிவகுத்தவர் யார்?',['Archduke Francis Ferdinand','Kaiser William II','Tsar Nicholas II','Victor Emmanuel III'],['ஆர்ச்டியூக் பிரான்சிஸ் பெர்டினாண்ட்','கெய்சர் இரண்டாம் வில்லியம்','ஜார் இரண்டாம் நிக்கோலஸ்','மூன்றாம் விக்டர் இம்மானுவேல்'],0,'Heir to the Austro-Hungarian throne, killed on 28 June 1914.'],
+[0,'Between the World Wars','இரு உலகப்போர்களுக்கு இடைப்பட்ட காலம்','Who founded the Fascist Party in Italy?','இத்தாலியில் பாசிசக் கட்சியை நிறுவியவர் யார்?',['Benito Mussolini','Adolf Hitler','Joseph Stalin','Francisco Franco'],['பெனிட்டோ முசோலினி','அடால்ஃப் ஹிட்லர்','ஜோசப் ஸ்டாலின்','பிரான்சிஸ்கோ பிராங்கோ'],0,'Mussolini founded the Fascist movement in 1919.'],
+[0,'Early Revolts and 1857','ஆரம்பகால கிளர்ச்சிகளும் 1857 புரட்சியும்','In which year did the Vellore Revolt take place?','வேலூர் புரட்சி எந்த ஆண்டு நடந்தது?',['1801','1806','1857','1799'],['1801','1806','1857','1799'],1,'Sepoys rose at Vellore Fort on 10 July 1806.'],
+[0,'Nationalist Movement','தேசிய இயக்கம்','Gandhi began the Salt (Dandi) March in which year?','காந்தியடிகள் உப்பு சத்தியாகிரகத்தை (தண்டி யாத்திரை) எந்த ஆண்டு தொடங்கினார்?',['1919','1930','1942','1920'],['1919','1930','1942','1920'],1,'It began on 12 March 1930 from Sabarmati Ashram.'],
+[1,'Landforms','நிலத்தோற்றங்கள்','The Himalayas are an example of which type of mountains?','இமயமலை எவ்வகை மலைக்கு எடுத்துக்காட்டு?',['Block','Fold','Volcanic','Residual'],['block மலை','மடிப்பு மலை','எரிமலை மலை','எஞ்சிய மலை'],1,'Formed by folding where the Indian and Eurasian plates collided.'],
+[1,'Rivers of India','இந்திய ஆறுகள்','Which is the longest river of Peninsular India?','தீபகற்ப இந்தியாவின் மிக நீளமான ஆறு எது?',['Godavari','Krishna','Kaveri','Narmada'],['கோதாவரி','கிருஷ்ணா','காவிரி','நர்மதை'],0,'The Godavari (about 1,465 km) is also called Dakshin Ganga.'],
+[1,'Soils','மண் வகைகள்','Which soil is also called Regur soil?','ரீகர் மண் என்றும் அழைக்கப்படும் மண் எது?',['Alluvial','Black','Red','Laterite'],['வண்டல் மண்','கரிசல் மண்','செம்மண்','சரளை மண்'],1,'Black soil, formed from basalt, suits cotton.'],
+[1,'Tamil Nadu','தமிழ்நாடு','Which is the highest peak in Tamil Nadu?','தமிழ்நாட்டின் மிக உயரமான சிகரம் எது?',['Doddabetta','Anamudi','Mahendragiri','Mullayanagiri'],['தொட்டபெட்டா','ஆனைமுடி','மகேந்திரகிரி','முல்லயனகிரி'],0,'Doddabetta (Nilgiris) is about 2,637 m; Anamudi is in Kerala.'],
+[2,'Indian Constitution','இந்திய அரசியலமைப்பு','The Constitution of India came into effect on','இந்திய அரசியலமைப்பு நடைமுறைக்கு வந்த நாள்',['15 Aug 1947','26 Nov 1949','26 Jan 1950','2 Oct 1950'],['1947 ஆக. 15','1949 நவ. 26','1950 ஜன. 26','1950 அக். 2'],2,'Adopted 26 Nov 1949; enforced 26 Jan 1950.'],
+[2,'Fundamental Rights and Duties','அடிப்படை உரிமைகளும் கடமைகளும்','Fundamental Duties were added by which Amendment?','அடிப்படைக் கடமைகள் எந்த திருத்தத்தின் மூலம் சேர்க்கப்பட்டன?',['42nd','44th','52nd','73rd'],['42வது','44வது','52வது','73வது'],0,'Added by the 42nd Amendment in 1976.'],
+[2,'Parliament','நாடாளுமன்றம்','Who is the ex-officio Chairman of the Rajya Sabha?','மாநிலங்களவையின் பதவி வழித் தலைவர் யார்?',['President','Vice President','Prime Minister','Speaker'],['குடியரசுத் தலைவர்','குடியரசுத் துணைத் தலைவர்','பிரதமர்','மக்களவைத் தலைவர்'],1,'The Vice President presides over the Rajya Sabha.'],
+[2,'Parliament','நாடாளுமன்றம்','Minimum age to become a member of the Lok Sabha?','மக்களவை உறுப்பினராவதற்கான குறைந்தபட்ச வயது?',['21','25','30','35'],['21','25','30','35'],1,'A candidate must be at least 25 years old.'],
+[3,'Economics Basics','பொருளியல் அடிப்படைகள்','Who is known as the Father of Economics?','பொருளியலின் தந்தை என அழைக்கப்படுபவர் யார்?',['Adam Smith','Alfred Marshall','J. M. Keynes','Amartya Sen'],['ஆடம் ஸ்மித்','ஆல்பிரட் மார்ஷல்','ஜே. எம். கீன்ஸ்','அமர்த்தியா சென்'],0,'Adam Smith wrote The Wealth of Nations (1776).'],
+[3,'Money and Banking','பணமும் வங்கியும்','The Reserve Bank of India was established in','இந்திய ரிசர்வ் வங்கி நிறுவப்பட்ட ஆண்டு',['1935','1947','1949','1969'],['1935','1947','1949','1969'],0,'Established on 1 April 1935; nationalised in 1949.'],
+[3,'Agriculture','வேளாண்மை','Who is known as the Father of the Green Revolution in India?','இந்தியப் பசுமைப் புரட்சியின் தந்தை என அழைக்கப்படுபவர் யார்?',['M. S. Swaminathan','Verghese Kurien','Norman Borlaug','C. Subramaniam'],['எம். எஸ். சுவாமிநாதன்','வர்கீஸ் குரியன்','நார்மன் போர்லாக்','சி. சுப்பிரமணியம்'],0,'M. S. Swaminathan led the movement in India.'],
+[3,'Sectors of Economy','பொருளாதாரத் துறைகள்','Agriculture belongs to which sector?','வேளாண்மை எந்தத் துறையைச் சேர்ந்தது?',['Primary','Secondary','Tertiary','Quaternary'],['முதன்மைத் துறை','இரண்டாம் நிலைத் துறை','மூன்றாம் நிலைத் துறை','நான்காம் நிலைத் துறை'],0,'Agriculture uses natural resources directly: primary sector.']
+];
+const norm=a=>({s:a[0],c:a[1],ct:a[2],q:a[3],qt:a[4],o:a[5],ot:a[6],a:a[7],e:a[8]});
+const Q=R.map(norm);
+const YEARS=[2019,2020,2022,2023,2024,2025];
+let st={lang:'both',theme:null,p:{a:0,c:0,ch:{}},pyq:[]},v='home',sel={s:0,c:''},tm=false,z=null,iv=null;
+try{Object.assign(st,JSON.parse(localStorage.getItem('s10x')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('s10x',JSON.stringify(st))}catch(e){}}
+function t(en,ta){return st.lang=='en'?en:st.lang=='ta'?ta:en+'<span class="ta">'+ta+'</span>'}
+function tgl(){const d=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()=='#0e1020';st.theme=d?'light':'dark';save();theme()}
+function theme(){if(st.theme)document.documentElement.dataset.theme=st.theme}
+const NAV=[['home','Home','முகப்பு'],['quiz','Quiz','வினாடி வினா'],['pyq','Public Exams','பொதுத்தேர்வு'],['prog','Progress','முன்னேற்றம்']];
+function go(x){clearInterval(iv);z=null;v=x;draw()}
+function draw(){$('#lg').value=st.lang;theme();
+$('#nv').innerHTML=NAV.map(n=>`<button class="${v==n[0]?'on':''}" onclick="go('${n[0]}')">${st.lang=='ta'?n[2]:n[1]}</button>`).join('');
+$('#app').innerHTML=z?quizHTML():({home,quiz,pyq,prog}[v])();window.scrollTo(0,0)}
+function pct(){return st.p.a?Math.round(st.p.c/st.p.a*100):0}
+function home(){return `<div class="hero"><h1>SOCIAL 10X</h1><p>${t('Samacheer Kalvi Class 10 Social Science practice','சமச்சீர் கல்வி 10ஆம் வகுப்பு சமூக அறிவியல் பயிற்சி')}</p></div>
+<div class="grid">${S.map((s,i)=>`<button class="card sub" style="background:linear-gradient(135deg,${s[2].split(',')[0]},${s[2].split(',')[1]})" onclick="sel={s:${i},c:''};go('quiz')"><b>${s[0]}</b><span class="ta">${s[1]}</span><small>${Q.filter(q=>q.s==i).length} Qs</small></button>`).join('')}</div>
+<div class="card" style="margin-top:14px"><div class="row"><span>${t('Your accuracy','உங்கள் துல்லியம்')}</span><b>${pct()}%</b></div><div class="bar"><i style="width:${pct()}%"></i></div></div>
+<div class="card"><span class="tag">${t('Practice bank','பயிற்சி வினாக்கள்')}</span><p>${t('These practice questions are written from Samacheer topics and have NOT yet been verified against the textbook or an answer key. Check before relying on them.','இவை சமச்சீர் பாடப்பொருளை அடிப்படையாகக் கொண்ட பயிற்சி வினாக்கள்; பாடநூல் அல்லது விடைக்குறிப்புடன் இன்னும் சரிபார்க்கப்படவில்லை.')}</p></div>
+<div class="card"><b>${t('Hosting','பதிவேற்றம்')}</b><p>${t('Open index.html in any browser. To host free: upload the single file to GitHub Pages, Netlify Drop or Cloudflare Pages.','index.html கோப்பை உலாவியில் திறக்கலாம். இலவச ஹோஸ்டிங்: GitHub Pages, Netlify Drop அல்லது Cloudflare Pages.')}</p></div>`}
+function chOpts(){const seen=[];Q.filter(q=>q.s==sel.s).forEach(q=>{if(!seen.find(x=>x.c==q.c))seen.push(q)});return `<option value="">All chapters</option>`+seen.map(q=>`<option value="${q.c}" ${sel.c==q.c?'selected':''}>${q.c} / ${q.ct}</option>`).join('')}
+function quiz(){return `<div class="card"><b>${t('Chapter quiz','பாடவாரி வினாடி வினா')}</b><p><select onchange="sel={s:+this.value,c:''};draw()">${S.map((s,i)=>`<option value="${i}" ${sel.s==i?'selected':''}>${s[0]} / ${s[1]}</option>`).join('')}</select>
+<select onchange="sel.c=this.value">${chOpts()}</select></p>
+<label><input type="checkbox" ${tm?'checked':''} onchange="tm=this.checked"> ${t('Timer (30 s per question)','நேரக்கணக்கு (ஒரு வினாவுக்கு 30 வி)')}</label><p>
+<button class="btn" onclick="start('ch')">${t('Start chapter quiz','தொடங்கு')}</button>
+<button class="btn g" onclick="start('rnd')">${t('Random quiz','சீரற்ற வினாடி வினா')}</button>
+<button class="btn g" onclick="start('full')">${t('Full Social Science test','முழு சமூக அறிவியல் தேர்வு')}</button></p></div>`}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function start(m,list,label){let l=list||(m=='ch'?Q.filter(q=>q.s==sel.s&&(!sel.c||q.c==sel.c)):m=='rnd'?shuf(Q).slice(0,10):shuf(Q));
+if(!l.length){alert('No questions');return}
+z={m,list:list||null,l:shuf(l),i:0,ok:0,no:0,done:false,pick:-1,left:tm?30*l.length:0,label};
+clearInterval(iv);if(tm)iv=setInterval(()=>{z.left--;if(z.left<=0){fin()}else{const e=$('#tk');if(e)e.textContent=fmt(z.left)}},1000);draw()}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function quizHTML(){if(z.done)return result();const q=z.l[z.i];
+return `<div class="card"><div class="row"><span class="tag">${S[q.s][0]} · ${q.c}${q.y?' · '+q.y:''}</span>${tm?`<b id="tk">${fmt(z.left)}</b>`:''}</div>
+<div class="bar" style="margin:10px 0"><i style="width:${z.i/z.l.length*100}%"></i></div>
+<p><b>${z.i+1}/${z.l.length}. </b>${t(q.q,q.qt)}</p>
+${q.o.map((o,k)=>`<button class="opt ${z.pick<0?'':k==q.a?'ok':k==z.pick?'no':''}" ${z.pick>=0?'disabled':''} onclick="ans(${k})"><b>${'ABCD'[k]}.</b> ${t(o,q.ot[k])}</button>`).join('')}
+${z.pick>=0?`<p><b style="color:var(${z.pick==q.a?'--ok':'--no'})">${z.pick==q.a?t('Correct!','சரி!'):t('Incorrect','தவறு')}</b> ${t('Answer','விடை')}: ${'ABCD'[q.a]}. ${q.e||''}</p><button class="btn" onclick="nx()">${z.i+1<z.l.length?t('Next','அடுத்தது'):t('Finish','முடி')}</button>`:''}</div>`}
+function ans(k){const q=z.l[z.i];z.pick=k;const r=k==q.a;r?z.ok++:z.no++;st.p.a++;if(r)st.p.c++;
+const key=S[q.s][0]+' | '+q.c,c=st.p.ch[key]||(st.p.ch[key]={a:0,c:0});c.a++;if(r)c.c++;save();draw()}
+function nx(){z.pick=-1;z.i++;z.i>=z.l.length?fin():draw()}
+function fin(){clearInterval(iv);z.done=true;draw()}
+function result(){const n=z.ok+z.no,p=n?Math.round(z.ok/z.l.length*100):0;
+return `<div class="card" style="text-align:center"><div class="big">${p}%</div><p>${p>=80?'Excellent! 🏆 / அருமை!':p>=50?'Good effort 👍 / நல்ல முயற்சி':'Keep practising 💪 / தொடர்ந்து பயிலுங்கள்'}</p>
+<p>${t('Score','மதிப்பெண்')}: <b>${z.ok}/${z.l.length}</b> · ✅ ${z.ok} · ❌ ${z.no} · ${t('Unanswered','விடையளிக்காதவை')}: ${z.l.length-n}</p>
+<button class="btn" onclick="start(z.m,z.list,z.label)">${t('Restart','மீண்டும் தொடங்கு')}</button><button class="btn g" onclick="go('home')">${t('Home','முகப்பு')}</button></div>`}
+function pyq(){return `<div class="card"><b>${t('Previous public exam questions','முந்தைய பொதுத்தேர்வு வினாக்கள்')}</b><p>${t('No question is shown here unless it comes from a verified paper and answer key. Verified source: not yet available for any year below, so none have been added (nothing is guessed). 2021 had no SSLC public exam.','சரிபார்க்கப்பட்ட வினாத்தாள் மற்றும் விடைக்குறிப்பு இருந்தால் மட்டுமே இங்கு வினாக்கள் காட்டப்படும். கீழுள்ள ஆண்டுகளுக்கு இன்னும் ஆதாரம் சேர்க்கப்படவில்லை. 2021-ல் பொதுத்தேர்வு நடைபெறவில்லை.')}</p>
+${YEARS.map(y=>{const n=st.pyq.filter(q=>q.y==y).length;return `<div class="row card" style="padding:10px 14px"><span><b>${y}</b> SSLC <span class="tag">${n?n+' Qs':'Verified source unavailable'}</span></span>${n?`<button class="btn" onclick="start('y',st.pyq.filter(q=>q.y==${y}))">Practise</button>`:''}</div>`}).join('')}
+<b>${t('Add verified questions','சரிபார்த்த வினாக்களைச் சேர்')}</b><p class="ta">JSON: [{"year":2024,"source":"SSLC Mar 2024 Q.No 5","s":0,"ch":"Chapter","cht":"பாடம்","q":"..","qt":"..","o":["A","B","C","D"],"ot":["அ","ஆ","இ","ஈ"],"a":0,"e":".."}]</p>
+<textarea id="im" placeholder='[ ... ]'></textarea><button class="btn" onclick="imp()">Import</button><button class="btn g" onclick="st.pyq=[];save();draw()">Clear imported</button></div>`}
+function pq(y){start('y',null);}
+function imp(){try{const a=JSON.parse($('#im').value);if(!Array.isArray(a))throw 0;a.forEach(x=>{if(!x.year||!x.source||!x.q||!x.qt||x.o.length!=4||x.ot.length!=4||x.a<0||x.a>3||!(x.s>=0&&x.s<4))throw 'Bad item';st.pyq.push({y:x.year,src:x.source,s:x.s,c:x.ch||'-',ct:x.cht||'-',q:x.q,qt:x.qt,o:x.o,ot:x.ot,a:x.a,e:(x.e||'')+' [Source: '+x.source+']'})});save();draw()}catch(e){alert('Invalid JSON or missing fields (year, source, q, qt, 4 options, answer 0-3)')}}
+function prog(){const p=st.p,k=Object.keys(p.ch);return `<div class="card"><div class="row"><span>${t('Attempted','முயற்சித்தவை')}: <b>${p.a}</b></span><span>✅ <b>${p.c}</b></span><span>❌ <b>${p.a-p.c}</b></span></div>
+<p>${t('Accuracy','துல்லியம்')}: <b>${pct()}%</b></p><div class="bar"><i style="width:${pct()}%"></i></div></div>
+<div class="card"><b>${t('By chapter','பாடவாரி')}</b>${k.length?k.map(x=>`<p>${x}<br><small>${p.ch[x].c}/${p.ch[x].a} · ${Math.round(p.ch[x].c/p.ch[x].a*100)}%</small></p>`).join(''):`<p>${t('No attempts yet.','இன்னும் முயற்சி இல்லை.')}</p>`}</div>
+<button class="btn g" onclick="if(confirm('Reset all progress?')){st.p={a:0,c:0,ch:{}};save();draw()}">${t('Reset progress','முன்னேற்றத்தை அழி')}</button>`}
+draw();
+</script></body></html>
